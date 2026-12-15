@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrew "Drew" Akuayi Junior | Web Developer, IT Professional &amp; Presentation Designer</title>
+
+    <!-- Security: only this site's own scripts may run; links, forms and images are restricted -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <meta name="description" content="Andrew 'Drew' Akuayi Junior: web developer, IT professional and presentation designer. Co-founder of Kandy Services and Ultra Tech Institute (UTI).">
+    <meta name="keywords" content="Andrew Akuayi, Drew Akuayi, Kandy Services, Ultra Tech Institute, web developer, PowerPoint presentation design, IT support, virtual assistant, Ghana">
+    <meta name="author" content="Andrew Akuayi Junior">
+    <link rel="canonical" href="https://andrewakuayi.com">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://andrewakuayi.com">
+    <meta property="og:title" content="Andrew Akuayi Junior | Web, IT and Presentation Design">
+    <meta property="og:description" content="Websites, IT support, presentation design and digital skills training by Drew Akuayi, co-founder of Kandy Services.">
+    <meta property="og:image" content="https://andrewakuayi.com/assets/images/og-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Kandy Services",
+      "alternateName": "Andrew Akuayi Junior",
+      "url": "https://andrewakuayi.com",
+      "description": "Web development, IT support, presentation design, virtual assistance and digital skills training.",
+      "telephone": "+233542826112",
+      "email": "kandyservices5@gmail.com",
+      "address": { "@type": "PostalAddress", "addressCountry": "GH" },
+      "founder": { "@type": "Person", "name": "Andrew Akuayi Junior" }
+    }
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+        <div class="nav-container">
+            <a href="#home" class="logo" aria-label="Drew Akuayi, home">DREW<span class="logo-dot">.</span></a>
+
+            <nav class="nav-menu" id="nav-menu" aria-label="Main">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#projects" class="nav-link">Portfolio</a></li>
+                    <li><a href="#companies" class="nav-link">Businesses</a></li>
+                    <li><a href="#insights" class="nav-link">Insights</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-primary btn-small nav-cta">Work with me</a>
+                <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress" id="scroll-progress"></div>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="status-badge"><span class="badge-dot"></span><span id="hero-badge-text">Available for new projects</span></p>
+                    <h1 class="hero-title" id="hero-name">Andrew "Drew" Akuayi Junior</h1>
+                    <p class="typing-line"><span>I am a </span><strong class="typing-dynamic" id="typing-text"></strong><span class="typing-cursor" aria-hidden="true">|</span></p>
+                    <p class="hero-lead" id="hero-lead"></p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">View my work</a>
+                        <a href="#contact" class="btn btn-outline">Book a consultation</a>
+                    </div>
+                </div>
+
+                <div class="hero-media">
+                    <figure class="profile-card">
+                        <div class="profile-photo" id="avatar-frame-inner"></div>
+                        <figcaption class="profile-caption"><span class="badge-dot"></span><span id="avatar-caption">Open to new projects</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section section-light">
+            <div class="container">
+                <header class="section-header">
+                    <p class="sub-title">Biography</p>
+                    <h2 class="section-title">The work and the mission</h2>
+                </header>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p class="lead-paragraph" id="about-bio-1"></p>
+                        <p id="about-bio-2"></p>
+                        <blockquote class="philosophy"><p id="about-quote"></p></blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats band -->
+        <section class="stats-band" aria-label="Career highlights">
+            <div class="container">
+                <ul class="metrics-grid" id="metrics-container"></ul>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <p class="sub-title">Ecosystem</p>
+                    <h2 class="section-title">Skills and tools I work with</h2>
+                </header>
+                <ul class="skills-grid" id="skills-container"></ul>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="section section-light">
+            <div class="container">
+                <header class="section-header">
+                    <p class="sub-title">Capabilities</p>
+                    <h2 class="section-title">Specialised services</h2>
+                    <p class="section-intro">Practical help for businesses, teams and individuals. Pick a service and tell me what you need.</p>
+                </header>
+                <div class="services-grid" id="services-container-grid"></div>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section id="projects" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <p class="sub-title">Portfolio</p>
+                    <h2 class="section-title">Selected work</h2>
+                </header>
+                <div class="portfolio-controls">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="project-search" placeholder="Search by title, tool or client" aria-label="Search projects" maxlength="60">
+                    </div>
+                    <div class="filter-tabs" id="project-filters" role="group" aria-label="Filter projects"></div>
+                </div>
+                <div class="projects-grid" id="projects-target-grid"></div>
+                <p class="empty-note" id="projects-empty" hidden>No projects match your search.</p>
+            </div>
+        </section>
+
+        <!-- Businesses -->
+        <section id="companies" class="section section-light">
+            <div class="container">
+                <header class="section-header">
+                    <p class="sub-title">Ventures</p>
+                    <h2 class="section-title">Businesses I run</h2>
+                </header>
+                <div class="companies-grid" id="companies-showcase-grid"></div>
+            </div>
+        </section>
+
+        <!-- Insights -->
+        <section id="insights" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <p class="sub-title">Insights</p>
+                    <h2 class="section-title">Guides and advice you can use today</h2>
+                    <p class="section-intro">Short, practical articles on presentations, IT and websites for people who run or work in a business.</p>
+                </header>
+                <div class="insights-grid" id="insights-grid"></div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section section-light">
+            <div class="container">
+                <header class="section-header">
+                    <p class="sub-title">Get in touch</p>
+                    <h2 class="section-title">Tell me about your project</h2>
+                </header>
+                <div class="contact-wrapper">
+                    <div class="contact-side">
+                        <div class="card">
+                            <h3>Contact details</h3>
+                            <ul class="channel-list">
+                                <li class="channel"><span class="channel-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><span class="channel-label">Personal line</span><a href="#" id="contact-personal-phone" class="channel-value"></a></span></li>
+                                <li class="channel"><span class="channel-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><span><span class="channel-label">Business line</span><a href="#" id="contact-business-phone" class="channel-value"></a></span></li>
+                                <li class="channel"><span class="channel-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span><span class="channel-label">Email</span><a href="#" id="contact-email" class="channel-value"></a></span></li>
+                                <li class="channel" id="contact-linkedin-row"><span class="channel-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span><span><span class="channel-label">LinkedIn</span><a href="#" id="contact-linkedin" class="channel-value" target="_blank" rel="noopener noreferrer"></a></span></li>
+                                <li class="channel"><span class="channel-icon"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></span><span><span class="channel-label">Follow</span><span class="social-row" data-social-target></span></span></li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Working hours (GMT)</h3>
+                            <ul class="hours-list">
+                                <li><span>Monday to Friday</span><span id="hours-weekday"></span></li>
+                                <li><span>Saturday</span><span id="hours-saturday"></span></li>
+                                <li><span>Sunday</span><span id="hours-sunday"></span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card contact-form-card">
+                        <form id="portfolio-contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-name">Name *</label>
+                                    <input type="text" id="form-name" required maxlength="100" autocomplete="name" placeholder="Jane Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-email">Email address *</label>
+                                    <input type="email" id="form-email" required maxlength="120" autocomplete="email" placeholder="jane@example.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-phone">Phone number</label>
+                                    <input type="tel" id="form-phone" maxlength="30" autocomplete="tel" placeholder="0542826112">
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-project">What do you need help with?</label>
+                                    <select id="form-project"></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-budget">Budget (optional)</label>
+                                <select id="form-budget">
+                                    <option value="">Not sure yet</option>
+                                    <option value="Under $500">Under $500</option>
+                                    <option value="$500 – $1,000">$500 – $1,000</option>
+                                    <option value="$1,000 – $5,000">$1,000 – $5,000</option>
+                                    <option value="$5,000+">$5,000+</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Project details *</label>
+                                <textarea id="form-message" rows="5" required maxlength="2000" placeholder="What would you like to achieve, and by when?"></textarea>
+                            </div>
+                            <div class="trap" aria-hidden="true">
+                                <label for="form-website">Leave this field empty</label>
+                                <input type="text" id="form-website" tabindex="-1" autocomplete="off">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Send message</button>
+                            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="#" id="whatsapp-float-btn" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <span class="logo logo-light">DREW<span class="logo-dot">.</span></span>
+                <p class="footer-desc">Websites, IT support, presentation design and digital skills training for businesses and individuals.</p>
+                <div class="social-row footer-social" data-social-target></div>
+            </div>
+            <div>
+                <h4>Quick links</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Portfolio</a></li>
+                    <li><a href="#insights">Insights</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Say hello</h4>
+                <p class="footer-desc">Have a project in mind? Send a message or chat with me on WhatsApp.</p>
+                <a href="#contact" class="btn btn-gold btn-small">Start a conversation</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; <span id="footer-year">2026</span> Andrew "Drew" Akuayi Junior. All rights reserved.</p>
+            <button id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+        </div>
+    </footer>
+
+    <!-- Shared dialog: article reader and image viewer -->
+    <div class="modal" id="modal" hidden>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+            <button class="modal-close" id="modal-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
