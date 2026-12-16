@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site manager</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cms.css">
+</head>
+<body class="cms-body">
+
+    <!-- ============ Sign-in gate ============ -->
+    <div class="gate" id="gate">
+        <div class="gate-card">
+            <p class="logo">DREW<span class="logo-dot">.</span></p>
+            <h1 id="gate-title">Site manager</h1>
+            <p class="gate-desc" id="gate-desc"></p>
+
+            <form id="gate-setup" hidden autocomplete="off">
+                <div class="form-group">
+                    <label for="setup-pass">Choose your passcode</label>
+                    <input type="password" id="setup-pass" autocomplete="new-password" minlength="12" required>
+                    <span class="hint">At least 12 characters. A sentence of 4 or 5 words is strong and easy to remember.</span>
+                </div>
+                <div class="form-group">
+                    <label for="setup-confirm">Repeat the passcode</label>
+                    <input type="password" id="setup-confirm" autocomplete="new-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Generate my passcode code</button>
+            </form>
+
+            <div id="gate-output" hidden>
+                <label for="setup-code" class="field-label">Your passcode code</label>
+                <textarea id="setup-code" rows="6" readonly class="code-box"></textarea>
+                <ol class="notes">
+                    <li>Copy the whole code above.</li>
+                    <li>In your GitHub repository, open <strong>cms-config.js</strong> and click the pencil (edit) icon.</li>
+                    <li>Replace the word <strong>null</strong> with the code, so the line reads <strong>const CMS_AUTH = { ... };</strong></li>
+                    <li>Commit the change. After Vercel redeploys (about a minute), reload this page and sign in.</li>
+                </ol>
+            </div>
+
+            <form id="gate-login" hidden>
+                <div class="form-group">
+                    <label for="login-pass">Passcode</label>
+                    <input type="password" id="login-pass" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+            </form>
+
+            <p class="gate-error" id="gate-error" role="alert"></p>
+        </div>
+    </div>
+
+    <!-- ============ Manager ============ -->
+    <div class="cms-shell" id="cms-app" hidden>
+        <aside class="cms-sidebar">
+            <p class="logo">DREW<span class="logo-dot">.</span></p>
+            <p class="cms-subtitle">Site manager</p>
+
+            <nav class="cms-nav" aria-label="Sections">
+                <button class="cms-nav-item active" data-panel="profile"><i class="fa-solid fa-user"></i> Profile & hero</button>
+                <button class="cms-nav-item" data-panel="about"><i class="fa-solid fa-circle-info"></i> About & numbers</button>
+                <button class="cms-nav-item" data-panel="skills"><i class="fa-solid fa-list-check"></i> Skills</button>
+                <button class="cms-nav-item" data-panel="services"><i class="fa-solid fa-briefcase"></i> Services</button>
+                <button class="cms-nav-item" data-panel="projects"><i class="fa-solid fa-images"></i> Portfolio</button>
+                <button class="cms-nav-item" data-panel="companies"><i class="fa-solid fa-building"></i> Businesses</button>
+                <button class="cms-nav-item" data-panel="insights"><i class="fa-solid fa-newspaper"></i> Insights</button>
+                <button class="cms-nav-item" data-panel="social"><i class="fa-solid fa-share-nodes"></i> Social links</button>
+                <button class="cms-nav-item" data-panel="contact"><i class="fa-solid fa-address-card"></i> Contact info</button>
+                <button class="cms-nav-item" data-panel="security"><i class="fa-solid fa-shield-halved"></i> Security & backup</button>
+            </nav>
+
+            <a href="index.html" class="btn btn-outline btn-full cms-view-site" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> View live site</a>
+            <button type="button" id="btn-lock" class="btn btn-small cms-lock"><i class="fa-solid fa-lock"></i> Lock</button>
+        </aside>
+
+        <main class="cms-main">
+            <header class="cms-topbar">
+                <h2 id="panel-title">Profile & hero</h2>
+                <p id="panel-desc" class="cms-desc"></p>
+            </header>
+            <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+            <!-- Profile -->
+            <section class="cms-panel active" id="panel-profile">
+                <form id="form-profile" class="card cms-form">
+                    <div class="image-field">
+                        <span class="field-label">Profile photo</span>
+                        <div class="uploader">
+                            <div class="preview preview-portrait" id="preview-avatar"></div>
+                            <div class="uploader-actions">
+                                <label class="btn btn-outline btn-small upload-btn"><i class="fa-solid fa-upload"></i> Upload photo<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-input="avatar" hidden></label>
+                                <button type="button" class="link-danger" data-image-clear="avatar">Remove photo</button>
+                                <span class="hint">A portrait (taller than wide) works best. It appears in the card on the home page and is resized automatically.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="pf-name">Full name</label><input type="text" id="pf-name" maxlength="80" required></div>
+                        <div class="form-group"><label for="pf-badge">Availability line (above your name)</label><input type="text" id="pf-badge" maxlength="60" required></div>
+                    </div>
+                    <div class="form-group"><label for="pf-caption">Caption on the photo card</label><input type="text" id="pf-caption" maxlength="40" required></div>
+                    <div class="form-group"><label for="pf-roles">Roles that appear under your name (separate with commas)</label><input type="text" id="pf-roles" maxlength="400" required></div>
+                    <div class="form-group"><label for="pf-lead">Introduction</label><textarea id="pf-lead" rows="3" maxlength="400" required></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-small"><i class="fa-solid fa-floppy-disk"></i> Save profile</button>
+                </form>
+            </section>
+
+            <!-- About -->
+            <section class="cms-panel" id="panel-about">
+                <form id="form-about" class="card cms-form">
+                    <div class="form-group"><label for="ab-bio1">Biography, first paragraph</label><textarea id="ab-bio1" rows="3" maxlength="600" required></textarea></div>
+                    <div class="form-group"><label for="ab-bio2">Biography, second paragraph</label><textarea id="ab-bio2" rows="4" maxlength="700" required></textarea></div>
+                    <div class="form-group"><label for="ab-quote">Personal philosophy (one line)</label><textarea id="ab-quote" rows="2" maxlength="220" required></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-small"><i class="fa-solid fa-floppy-disk"></i> Save biography</button>
+                </form>
+
+                <div class="card cms-block">
+                    <h3>Numbers that count up</h3>
+                    <p class="hint">Each number counts up when visitors scroll to it and stops at exactly the value you enter. Add a suffix such as + or % if you want one.</p>
+                    <div id="metrics-editor-list" class="metrics-editor"></div>
+                    <div class="form-actions">
+                        <button type="button" id="btn-add-metric" class="btn btn-outline btn-small"><i class="fa-solid fa-plus"></i> Add a number</button>
+                        <button type="button" id="btn-save-metrics" class="btn btn-primary btn-small"><i class="fa-solid fa-floppy-disk"></i> Save numbers</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="cms-panel" id="panel-skills">
+                <form id="form-skill" class="card cms-form">
+                    <h3 id="skill-heading">Add a skill</h3>
+                    <input type="hidden" id="sk-edit" value="">
+                    <div class="form-group"><label for="sk-name">Skill name</label><input type="text" id="sk-name" maxlength="50" required></div>
+                    <div class="form-group">
+                        <label for="sk-icon">Icon</label>
+                        <input type="text" id="sk-icon" maxlength="60" placeholder="Click an icon below" required>
+                        <div class="icon-picker" data-icon-picker="sk-icon"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-small">Save skill</button>
+                        <button type="button" id="sk-cancel" class="btn btn-outline btn-small" hidden>Cancel</button>
+                    </div>
+                </form>
+                <div class="item-list" id="list-skills"></div>
+            </section>
+
+            <!-- Services -->
+            <section class="cms-panel" id="panel-services">
+                <form id="form-service" class="card cms-form">
+                    <h3 id="service-heading">Add a service</h3>
+                    <input type="hidden" id="sv-edit" value="">
+                    <div class="image-field">
+                        <span class="field-label">Service image (optional)</span>
+                        <div class="uploader">
+                            <div class="preview preview-wide" id="preview-service"></div>
+                            <div class="uploader-actions">
+                                <label class="btn btn-outline btn-small upload-btn"><i class="fa-solid fa-upload"></i> Upload image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-input="service" hidden></label>
+                                <button type="button" class="link-danger" data-image-clear="service">Remove image</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="sv-name">Service name</label><input type="text" id="sv-name" maxlength="80" required></div>
+                        <div class="form-group"><label for="sv-price">Price or pricing note</label><input type="text" id="sv-price" maxlength="40" placeholder="From $199, or Get a quote" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sv-icon">Icon (optional if you add an image)</label>
+                        <input type="text" id="sv-icon" maxlength="60" placeholder="Click an icon below, or leave empty">
+                        <div class="icon-picker" data-icon-picker="sv-icon" data-allow-none="true"></div>
+                    </div>
+                    <div class="form-group"><label for="sv-desc">What the client gets</label><textarea id="sv-desc" rows="3" maxlength="320" required></textarea></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-small">Save service</button>
+                        <button type="button" id="sv-cancel" class="btn btn-outline btn-small" hidden>Cancel</button>
+                    </div>
+                </form>
+                <div class="item-list" id="list-services"></div>
+            </section>
+
+            <!-- Portfolio -->
+            <section class="cms-panel" id="panel-projects">
+                <form id="form-project" class="card cms-form">
+                    <h3 id="project-heading">Add a project</h3>
+                    <input type="hidden" id="pj-edit" value="">
+                    <div class="image-field">
+                        <span class="field-label">Project image</span>
+                        <div class="uploader">
+                            <div class="preview preview-wide" id="preview-project"></div>
+                            <div class="uploader-actions">
+                                <label class="btn btn-outline btn-small upload-btn"><i class="fa-solid fa-upload"></i> Upload image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-input="project" hidden></label>
+                                <button type="button" class="link-danger" data-image-clear="project">Remove image</button>
+                                <span class="hint">A screenshot, slide preview or photo of the finished work. Visitors can click it to enlarge.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="pj-title">Title</label><input type="text" id="pj-title" maxlength="90" required></div>
+                        <div class="form-group"><label for="pj-cat">Category</label><select id="pj-cat"></select></div>
+                        <div class="form-group"><label for="pj-tech">Tools used (separate with commas)</label><input type="text" id="pj-tech" maxlength="120" placeholder="PowerPoint, Photoshop" required></div>
+                        <div class="form-group"><label for="pj-client">Client or organisation</label><input type="text" id="pj-client" maxlength="80" required></div>
+                        <div class="form-group"><label for="pj-url">Live link (optional)</label><input type="url" id="pj-url" maxlength="300" placeholder="https://"></div>
+                        <div class="form-group"><label for="pj-git">GitHub link (optional)</label><input type="url" id="pj-git" maxlength="300" placeholder="https://github.com/"></div>
+                    </div>
+                    <div class="form-group"><label for="pj-desc">Description</label><textarea id="pj-desc" rows="3" maxlength="320" required></textarea></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-small">Save project</button>
+                        <button type="button" id="pj-cancel" class="btn btn-outline btn-small" hidden>Cancel</button>
+                    </div>
+                </form>
+                <div class="item-list" id="list-projects"></div>
+            </section>
+
+            <!-- Businesses -->
+            <section class="cms-panel" id="panel-companies">
+                <form id="form-company" class="card cms-form">
+                    <h3 id="company-heading">Add a business</h3>
+                    <input type="hidden" id="co-edit" value="">
+                    <div class="image-field">
+                        <span class="field-label">Business icon or logo</span>
+                        <div class="uploader">
+                            <div class="preview preview-square" id="preview-logo"></div>
+                            <div class="uploader-actions">
+                                <label class="btn btn-outline btn-small upload-btn"><i class="fa-solid fa-upload"></i> Upload your logo<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-input="logo" hidden></label>
+                                <button type="button" class="link-danger" data-image-clear="logo">Remove logo</button>
+                                <span class="hint">Your own logo is used first. A square image with a transparent or white background looks best.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="co-name">Business name</label><input type="text" id="co-name" maxlength="80" required></div>
+                        <div class="form-group"><label for="co-role">Your role</label><input type="text" id="co-role" maxlength="40" placeholder="Co-Founder" required></div>
+                        <div class="form-group"><label for="co-cta-text">Button text</label><input type="text" id="co-cta-text" maxlength="30" placeholder="Get in touch" required></div>
+                        <div class="form-group"><label for="co-cta-link">Button link</label><input type="text" id="co-cta-link" maxlength="300" placeholder="https://… or tel:0542826112 or #contact" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="co-icon">Or choose a library icon (used only when no logo is uploaded)</label>
+                        <input type="text" id="co-icon" maxlength="60" placeholder="Leave empty to show the business initials">
+                        <div class="icon-picker" data-icon-picker="co-icon" data-allow-none="true"></div>
+                    </div>
+                    <div class="form-group"><label for="co-desc">Description</label><textarea id="co-desc" rows="3" maxlength="400" required></textarea></div>
+                    <div class="form-group"><label for="co-highlights">What it offers (one item per line)</label><textarea id="co-highlights" rows="3" maxlength="400"></textarea></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-small">Save business</button>
+                        <button type="button" id="co-cancel" class="btn btn-outline btn-small" hidden>Cancel</button>
+                    </div>
+                </form>
+                <div class="item-list" id="list-companies"></div>
+            </section>
+
+            <!-- Insights -->
+            <section class="cms-panel" id="panel-insights">
+                <form id="form-insight" class="card cms-form">
+                    <h3 id="insight-heading">Write an article</h3>
+                    <input type="hidden" id="in-edit" value="">
+                    <div class="image-field">
+                        <span class="field-label">Cover image (optional)</span>
+                        <div class="uploader">
+                            <div class="preview preview-wide" id="preview-insight"></div>
+                            <div class="uploader-actions">
+                                <label class="btn btn-outline btn-small upload-btn"><i class="fa-solid fa-upload"></i> Upload image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-input="insight" hidden></label>
+                                <button type="button" class="link-danger" data-image-clear="insight">Remove image</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="in-title">Title</label><input type="text" id="in-title" maxlength="120" required></div>
+                        <div class="form-group"><label for="in-tag">Topic</label><input type="text" id="in-tag" maxlength="40" placeholder="Presentations" required></div>
+                        <div class="form-group"><label for="in-date">Date</label><input type="date" id="in-date" required></div>
+                    </div>
+                    <div class="form-group"><label for="in-excerpt">Short summary (shown on the card)</label><textarea id="in-excerpt" rows="2" maxlength="220" required></textarea></div>
+                    <div class="form-group">
+                        <label for="in-body">Full article</label>
+                        <textarea id="in-body" rows="12" maxlength="12000" required></textarea>
+                        <span class="hint">Leave a blank line between paragraphs. Start a line with ## to make a sub-heading. Reading time is worked out for you.</span>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-small">Publish article</button>
+                        <button type="button" id="in-cancel" class="btn btn-outline btn-small" hidden>Cancel</button>
+                    </div>
+                </form>
+                <div class="item-list" id="list-insights"></div>
+            </section>
+
+            <!-- Social -->
+            <section class="cms-panel" id="panel-social">
+                <form id="form-social" class="card cms-form">
+                    <h3>Add or update a social link</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="so-platform">Platform</label><select id="so-platform"></select></div>
+                        <div class="form-group"><label for="so-url">Profile link</label><input type="url" id="so-url" maxlength="300" placeholder="https://" required></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-small">Save link</button>
+                </form>
+                <div class="item-list" id="list-social"></div>
+            </section>
+
+            <!-- Contact -->
+            <section class="cms-panel" id="panel-contact">
+                <form id="form-contact" class="card cms-form">
+                    <div class="form-grid">
+                        <div class="form-group"><label for="ct-personal">Personal phone</label><input type="tel" id="ct-personal" maxlength="30" required></div>
+                        <div class="form-group"><label for="ct-business">Business phone</label><input type="tel" id="ct-business" maxlength="30" required></div>
+                        <div class="form-group"><label for="ct-email">Email address (contact form messages go here)</label><input type="email" id="ct-email" maxlength="120" required></div>
+                        <div class="form-group"><label for="ct-whatsapp">WhatsApp number (country code, no +)</label><input type="text" id="ct-whatsapp" inputmode="numeric" maxlength="20" required></div>
+                    </div>
+                    <div class="form-group"><label for="ct-wa-message">Starting message for WhatsApp chats</label><input type="text" id="ct-wa-message" maxlength="200"></div>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="ct-hours-weekday">Monday to Friday</label><input type="text" id="ct-hours-weekday" maxlength="40"></div>
+                        <div class="form-group"><label for="ct-hours-saturday">Saturday</label><input type="text" id="ct-hours-saturday" maxlength="40"></div>
+                        <div class="form-group"><label for="ct-hours-sunday">Sunday</label><input type="text" id="ct-hours-sunday" maxlength="40"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-small"><i class="fa-solid fa-floppy-disk"></i> Save contact info</button>
+                </form>
+            </section>
+
+            <!-- Security & backup -->
+            <section class="cms-panel" id="panel-security">
+                <div class="card cms-block">
+                    <h3>Publish your changes</h3>
+                    <p class="hint">Edits you save are stored in this browser, so you see them immediately on your own site. To show them to every visitor, download the content file and upload it next to <strong>index.html</strong> on your hosting.</p>
+                    <div class="form-actions">
+                        <button type="button" id="btn-export" class="btn btn-primary btn-small"><i class="fa-solid fa-download"></i> Download content.json</button>
+                        <label class="btn btn-outline btn-small upload-btn"><i class="fa-solid fa-file-import"></i> Restore from a file<input type="file" accept="application/json,.json" id="import-file" hidden></label>
+                    </div>
+                    <p class="publish-status" id="publish-status" role="status"></p>
+                    <div class="form-actions"><button type="button" id="btn-check-publish" class="btn btn-outline btn-small"><i class="fa-solid fa-rotate"></i> Check what visitors see</button></div>
+                    <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
+                    <p class="hint" id="meter-text"></p>
+                </div>
+
+                <div class="card cms-block">
+                    <h3>Change passcode</h3>
+                    <p class="hint">Your passcode is set in the file <strong>cms-config.js</strong> in your GitHub repository, so only someone who can edit the repository can change it. To change it, set that file back to <strong>null</strong>, open this page signed out, generate a new code and paste it in.</p>
+                </div>
+
+                <div class="card cms-block">
+                    <h3>How protection works here</h3>
+                    <ul class="notes">
+                        <li>This page is not linked from the public site and asks for a passcode. The passcode is never stored anywhere; only a salted, slowed-down code made from it is kept in your own repository file.</li>
+                        <li>After five wrong attempts the page locks for a few minutes, and it signs you out after 20 minutes without activity.</li>
+                        <li>Everything shown to visitors is cleaned before display, links are limited to safe types, and uploaded photos are re-encoded so hidden location data is removed.</li>
+                        <li>Because this site has no server, the passcode stops casual access but cannot stop someone with full control of your browser. For stronger protection, host this page behind your hosting provider's password protection.</li>
+                        <li>If you forget the passcode, set cms-config.js back to null in GitHub and generate a new one.</li>
+                    </ul>
+                </div>
+
+                <div class="card cms-block danger-zone">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> Start over</h3>
+                    <p class="hint">Removes every edit made in this browser and returns to the published content file, or to the starter content if there is none. Your passcode is kept.</p>
+                    <button type="button" id="btn-reset-all" class="btn btn-small btn-danger">Reset all content</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirm dialog -->
+    <div class="modal" id="confirm-modal" hidden>
+        <div class="modal-panel confirm-panel" role="alertdialog" aria-modal="true" aria-labelledby="confirm-text" tabindex="-1">
+            <p id="confirm-text" class="confirm-text"></p>
+            <div class="form-actions confirm-actions">
+                <button type="button" id="confirm-yes" class="btn btn-small btn-danger">Yes, continue</button>
+                <button type="button" id="confirm-no" class="btn btn-small btn-outline">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="cms-config.js"></script>
+    <script src="cms.js"></script>
+</body>
+</html>
